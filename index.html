@@ -1,0 +1,1063 @@
+<!doctype html>
+<html lang="id">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sortir Cepat: Halal / Haram / Syubhat</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <style>
+    body {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Comic Sans MS', 'Nunito', sans-serif;
+      overflow-x: hidden;
+      height: 100%;
+    }
+
+    html {
+      height: 100%;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    .page {
+      display: none;
+      min-height: 100%;
+      padding: 20px;
+      position: relative;
+    }
+
+    .page.active {
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Page 1 - Main Menu */
+    #page1 {
+      background: linear-gradient(135deg, #FFE5B4 0%, #FFD700 100%);
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .main-title {
+      font-size: 48px;
+      font-weight: bold;
+      margin: 20px 0;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+    }
+
+    .main-subtitle {
+      font-size: 20px;
+      max-width: 600px;
+      margin: 0 auto 30px;
+      line-height: 1.6;
+    }
+
+    .food-icons {
+      display: flex;
+      gap: 15px;
+      justify-content: center;
+      margin: 20px 0;
+      flex-wrap: wrap;
+    }
+
+    .food-icon {
+      font-size: 48px;
+      animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .menu-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      max-width: 400px;
+      width: 100%;
+      margin: 20px auto;
+    }
+
+    .btn {
+      padding: 15px 30px;
+      font-size: 20px;
+      font-weight: bold;
+      border: none;
+      border-radius: 15px;
+      cursor: pointer;
+      transition: all 0.3s;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+      color: white;
+    }
+
+    .btn-secondary {
+      background: linear-gradient(135deg, #2196F3 0%, #1976D2 100%);
+      color: white;
+    }
+
+    .btn-tertiary {
+      background: linear-gradient(135deg, #FF9800 0%, #F57C00 100%);
+      color: white;
+    }
+
+    .footer-credit {
+      position: absolute;
+      bottom: 10px;
+      right: 20px;
+      font-size: 12px;
+      color: rgba(0,0,0,0.4);
+    }
+
+    /* Page 2 - Instructions */
+    #page2 {
+      background: linear-gradient(135deg, #E3F2FD 0%, #BBDEFB 100%);
+    }
+
+    .instructions-container {
+      max-width: 800px;
+      margin: 0 auto;
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+    }
+
+    .page-title {
+      font-size: 36px;
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .instruction-step {
+      margin: 20px 0;
+      padding: 15px;
+      background: #F5F5F5;
+      border-radius: 10px;
+      font-size: 18px;
+      line-height: 1.8;
+    }
+
+    .example-table {
+      width: 100%;
+      margin: 20px 0;
+      border-collapse: collapse;
+    }
+
+    .example-table th,
+    .example-table td {
+      padding: 15px;
+      text-align: center;
+      border: 2px solid #ddd;
+      font-size: 18px;
+    }
+
+    .example-table th {
+      background: #4CAF50;
+      color: white;
+      font-weight: bold;
+    }
+
+    .category-badge {
+      padding: 5px 15px;
+      border-radius: 20px;
+      font-weight: bold;
+      display: inline-block;
+    }
+
+    .badge-halal {
+      background: #4CAF50;
+      color: white;
+    }
+
+    .badge-haram {
+      background: #F44336;
+      color: white;
+    }
+
+    .badge-syubhat {
+      background: #FFC107;
+      color: #333;
+    }
+
+    /* Page 3 - Game Arena */
+    #page3 {
+      background: linear-gradient(135deg, #FFF9C4 0%, #FFF59D 100%);
+    }
+
+    .game-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px;
+      background: white;
+      border-radius: 15px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+
+    .score-display,
+    .timer-display {
+      font-size: 24px;
+      font-weight: bold;
+    }
+
+    .game-arena {
+      flex: 1;
+      position: relative;
+      background: rgba(255,255,255,0.5);
+      border-radius: 20px;
+      padding: 20px;
+      margin-bottom: 20px;
+      overflow: hidden;
+    }
+
+    .falling-item {
+      position: absolute;
+      font-size: 64px;
+      cursor: grab;
+      transition: top 0.05s linear;
+      user-select: none;
+    }
+
+    .falling-item:active {
+      cursor: grabbing;
+    }
+
+    .baskets-container {
+      display: flex;
+      justify-content: space-around;
+      gap: 10px;
+      padding: 20px;
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+
+    .basket {
+      flex: 1;
+      padding: 30px 20px;
+      border-radius: 15px;
+      text-align: center;
+      font-size: 20px;
+      font-weight: bold;
+      border: 4px dashed;
+      min-height: 120px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s;
+    }
+
+    .basket.highlight {
+      transform: scale(1.05);
+      box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+    }
+
+    .basket-halal {
+      background: #C8E6C9;
+      border-color: #4CAF50;
+      color: #2E7D32;
+    }
+
+    .basket-haram {
+      background: #FFCDD2;
+      border-color: #F44336;
+      color: #C62828;
+    }
+
+    .basket-syubhat {
+      background: #FFF9C4;
+      border-color: #FFC107;
+      color: #F57F17;
+    }
+
+    .feedback-message {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 48px;
+      font-weight: bold;
+      padding: 30px 60px;
+      border-radius: 20px;
+      background: white;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+      z-index: 1000;
+      display: none;
+      animation: popIn 0.3s;
+    }
+
+    @keyframes popIn {
+      0% { transform: translate(-50%, -50%) scale(0); }
+      100% { transform: translate(-50%, -50%) scale(1); }
+    }
+
+    .game-controls {
+      display: flex;
+      gap: 15px;
+      justify-content: center;
+      margin-top: 20px;
+    }
+
+    /* Page 4 - Competition Mode */
+    #page4 {
+      background: linear-gradient(135deg, #E1F5E1 0%, #C8E6C9 100%);
+    }
+
+    .competition-arena {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .rope-container {
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+
+    .rope-visual {
+      position: relative;
+      height: 60px;
+      background: linear-gradient(90deg, #2196F3 0%, #2196F3 50%, #4CAF50 50%, #4CAF50 100%);
+      border-radius: 30px;
+      margin: 20px 0;
+      overflow: hidden;
+    }
+
+    .rope-flag {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 32px;
+      transition: left 0.5s;
+    }
+
+    .players-container {
+      display: flex;
+      gap: 20px;
+    }
+
+    .player-section {
+      flex: 1;
+      background: white;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+
+    .player-name {
+      font-size: 24px;
+      font-weight: bold;
+      text-align: center;
+      margin-bottom: 15px;
+    }
+
+    .player1 .player-name {
+      color: #2196F3;
+    }
+
+    .player2 .player-name {
+      color: #4CAF50;
+    }
+
+    .question-box {
+      background: #F5F5F5;
+      padding: 20px;
+      border-radius: 10px;
+      margin: 15px 0;
+      text-align: center;
+    }
+
+    .question-text {
+      font-size: 32px;
+      margin-bottom: 15px;
+    }
+
+    .answer-options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .answer-btn {
+      padding: 15px;
+      font-size: 18px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      background: #E0E0E0;
+      transition: all 0.3s;
+    }
+
+    .answer-btn:hover {
+      background: #BDBDBD;
+      transform: translateX(5px);
+    }
+
+    .answer-btn.correct {
+      background: #4CAF50;
+      color: white;
+    }
+
+    .answer-btn.incorrect {
+      background: #F44336;
+      color: white;
+    }
+
+    .score-tracker {
+      text-align: center;
+      font-size: 20px;
+      font-weight: bold;
+      margin-top: 15px;
+    }
+
+    /* Page 5 - Results */
+    #page5 {
+      background: linear-gradient(135deg, #F3E5F5 0%, #E1BEE7 100%);
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .results-container {
+      background: white;
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+      max-width: 600px;
+      width: 100%;
+    }
+
+    .final-score {
+      font-size: 72px;
+      font-weight: bold;
+      margin: 20px 0;
+    }
+
+    .result-message {
+      font-size: 24px;
+      margin: 20px 0;
+      line-height: 1.6;
+    }
+
+    .medal-icon {
+      font-size: 96px;
+      margin: 20px 0;
+      animation: rotate 3s infinite;
+    }
+
+    @keyframes rotate {
+      0%, 100% { transform: rotate(-10deg); }
+      50% { transform: rotate(10deg); }
+    }
+
+    @media (max-width: 768px) {
+      .main-title {
+        font-size: 32px;
+      }
+
+      .main-subtitle {
+        font-size: 16px;
+      }
+
+      .btn {
+        font-size: 16px;
+        padding: 12px 24px;
+      }
+
+      .page-title {
+        font-size: 28px;
+      }
+
+      .falling-item {
+        font-size: 48px;
+      }
+
+      .basket {
+        font-size: 16px;
+        padding: 20px 10px;
+      }
+
+      .players-container {
+        flex-direction: column;
+      }
+
+      .question-text {
+        font-size: 24px;
+      }
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+ </head>
+ <body><!-- Page 1: Main Menu -->
+  <div id="page1" class="page active">
+   <div class="food-icons"><span class="food-icon" style="animation-delay: 0s;">🍎</span> <span class="food-icon" style="animation-delay: 0.2s;">🍗</span> <span class="food-icon" style="animation-delay: 0.4s;">🥛</span> <span class="food-icon" style="animation-delay: 0.6s;">🌭</span> <span class="food-icon" style="animation-delay: 0.8s;">🍔</span>
+   </div>
+   <h1 class="main-title" id="mainTitle">🎮 Sortir Cepat: Halal / Haram / Syubhat</h1>
+   <p class="main-subtitle" id="mainSubtitle">Ayo uji kecepatanmu dalam mengenali mana yang halal, haram, dan syubhat! Tangkap makanan dan minuman ke keranjang yang benar. Siapa paling cepat dan tepat, dia pemenangnya! 🍎🍞🥛</p>
+   <div class="menu-buttons"><button class="btn btn-primary" onclick="goToPage(3)">▶️ Mulai Bermain</button> <button class="btn btn-secondary" onclick="goToPage(2)">📘 Petunjuk</button> <button class="btn btn-tertiary" onclick="goToPage(4)">🏆 Kompetisi Dua Pemain</button>
+   </div>
+   <div class="footer-credit" id="footerCredit">
+    Pakelokgurusdnmegaluh
+   </div>
+  </div><!-- Page 2: Instructions -->
+  <div id="page2" class="page">
+   <div class="instructions-container">
+    <h1 class="page-title">📘 Cara Bermain</h1>
+    <div class="instruction-step"><strong>1️⃣</strong> Lihat gambar makanan atau minuman yang jatuh dari atas.
+    </div>
+    <div class="instruction-step"><strong>2️⃣</strong> Klik pada keranjang yang benar:<br><span class="category-badge badge-halal">🟢 HALAL</span> Makanan/minuman yang boleh dimakan.<br><span class="category-badge badge-haram">🔴 HARAM</span> Yang dilarang dalam Islam.<br><span class="category-badge badge-syubhat">🟡 SYUBHAT</span> Yang masih ragu, belum jelas halal atau haram.
+    </div>
+    <div class="instruction-step"><strong>3️⃣</strong> Semakin cepat dan tepat kamu menjawab, semakin tinggi skormu!
+    </div>
+    <div class="instruction-step"><strong>⚡</strong> Hati-hati! Kecepatan akan meningkat di level berikutnya!
+    </div>
+    <table class="example-table">
+     <thead>
+      <tr>
+       <th>Gambar</th>
+       <th>Jawaban</th>
+      </tr>
+     </thead>
+     <tbody>
+      <tr>
+       <td>🍏 Apel</td>
+       <td><span class="category-badge badge-halal">HALAL</span></td>
+      </tr>
+      <tr>
+       <td>🍺 Botol Miras</td>
+       <td><span class="category-badge badge-haram">HARAM</span></td>
+      </tr>
+      <tr>
+       <td>🌭 Sosis tanpa label</td>
+       <td><span class="category-badge badge-syubhat">SYUBHAT</span></td>
+      </tr>
+      <tr>
+       <td>🐄 Bangkai</td>
+       <td><span class="category-badge badge-haram">HARAM</span></td>
+      </tr>
+     </tbody>
+    </table>
+    <div style="text-align: center; margin-top: 30px;"><button class="btn btn-primary" onclick="goToPage(3)">🕹️ Saya Siap Bermain!</button> <button class="btn btn-secondary" onclick="goToPage(1)" style="margin-left: 10px;">🏠 Kembali</button>
+    </div>
+   </div>
+  </div><!-- Page 3: Game Arena -->
+  <div id="page3" class="page">
+   <div class="game-header">
+    <div class="score-display">
+     💯 Skor: <span id="score">0</span>
+    </div>
+    <div class="timer-display">
+     ⏱️ Waktu: <span id="timer">60</span>s
+    </div>
+   </div>
+   <div class="game-arena" id="gameArena"><!-- Falling items will appear here -->
+   </div>
+   <div class="baskets-container">
+    <div class="basket basket-halal" data-category="halal" onclick="checkAnswer('halal')">
+     <div>
+      🟢 HALAL
+     </div>
+     <div style="font-size: 14px; margin-top: 5px;">
+      Klik di sini
+     </div>
+    </div>
+    <div class="basket basket-haram" data-category="haram" onclick="checkAnswer('haram')">
+     <div>
+      🔴 HARAM
+     </div>
+     <div style="font-size: 14px; margin-top: 5px;">
+      Klik di sini
+     </div>
+    </div>
+    <div class="basket basket-syubhat" data-category="syubhat" onclick="checkAnswer('syubhat')">
+     <div>
+      🟡 SYUBHAT
+     </div>
+     <div style="font-size: 14px; margin-top: 5px;">
+      Klik di sini
+     </div>
+    </div>
+   </div>
+   <div class="game-controls"><button class="btn btn-secondary" onclick="restartGame()">🔁 Main Lagi</button> <button class="btn btn-tertiary" onclick="goToPage(4)">🏆 Lanjut ke Kompetisi</button> <button class="btn btn-secondary" onclick="goToPage(1)">🏠 Menu Utama</button>
+   </div>
+   <div class="feedback-message" id="feedbackMessage"></div>
+  </div><!-- Page 4: Competition Mode -->
+  <div id="page4" class="page">
+   <h1 class="page-title">🪢 Kompetisi Tarik Tambang: Siapa Paling Cepat dan Tepat?</h1>
+   <div class="competition-arena">
+    <div class="rope-container">
+     <div style="text-align: center; font-size: 18px; margin-bottom: 10px;">
+      Dua pemain berlomba menjawab dengan cepat. Setiap jawaban benar akan "menarik tali" ke sisi pemain tersebut!
+     </div>
+     <div class="rope-visual">
+      <div class="rope-flag" id="ropeFlag">
+       🎏
+      </div>
+     </div>
+     <div style="display: flex; justify-content: space-between; font-weight: bold; margin-top: 10px;"><span style="color: #2196F3;">← Player 1</span> <span style="color: #4CAF50;">Player 2 →</span>
+     </div>
+    </div>
+    <div class="players-container">
+     <div class="player-section player1">
+      <div class="player-name">
+       👦 Player 1
+      </div>
+      <div class="question-box" id="player1Question">
+       <div class="question-text" id="p1QuestionText">
+        🍗
+       </div>
+       <div style="font-size: 18px; margin-bottom: 15px;">
+        Daging ayam itu termasuk apa?
+       </div>
+       <div class="answer-options"><button class="answer-btn" onclick="answerCompetition(1, 'halal')">A. Halal ✅</button> <button class="answer-btn" onclick="answerCompetition(1, 'haram')">B. Haram</button> <button class="answer-btn" onclick="answerCompetition(1, 'syubhat')">C. Syubhat</button>
+       </div>
+      </div>
+      <div class="score-tracker">
+       Skor: <span id="p1Score">0</span>
+      </div>
+     </div>
+     <div class="player-section player2">
+      <div class="player-name">
+       👧 Player 2
+      </div>
+      <div class="question-box" id="player2Question">
+       <div class="question-text" id="p2QuestionText">
+        🍺
+       </div>
+       <div style="font-size: 18px; margin-bottom: 15px;">
+        Minuman beralkohol itu termasuk apa?
+       </div>
+       <div class="answer-options"><button class="answer-btn" onclick="answerCompetition(2, 'halal')">A. Halal</button> <button class="answer-btn" onclick="answerCompetition(2, 'haram')">B. Haram ✅</button> <button class="answer-btn" onclick="answerCompetition(2, 'syubhat')">C. Syubhat</button>
+       </div>
+      </div>
+      <div class="score-tracker">
+       Skor: <span id="p2Score">0</span>
+      </div>
+     </div>
+    </div>
+    <div style="text-align: center; margin-top: 20px;"><button class="btn btn-primary" onclick="restartCompetition()">🔁 Main Lagi</button> <button class="btn btn-secondary" onclick="goToPage(1)">🏠 Kembali ke Menu</button>
+    </div>
+   </div>
+  </div><!-- Page 5: Results -->
+  <div id="page5" class="page">
+   <div class="results-container">
+    <h1 class="page-title">🌟 Hasil Permainanmu!</h1>
+    <div class="medal-icon" id="medalIcon">
+     🏆
+    </div>
+    <div class="final-score">
+     Skor: <span id="finalScore">0</span>
+    </div>
+    <div class="result-message" id="resultMessage">
+     🎉 Hebat! Kamu cepat dan teliti dalam mengenali halal, haram, dan syubhat!
+    </div>
+    <div class="menu-buttons" style="margin-top: 30px;"><button class="btn btn-primary" onclick="goToPage(3); restartGame();">🔁 Main Lagi</button> <button class="btn btn-secondary" onclick="goToPage(2)">🧠 Kembali ke Materi</button> <button class="btn btn-tertiary" onclick="goToPage(1)">🏠 Kembali ke Menu</button>
+    </div>
+   </div>
+  </div>
+  <script>
+    const defaultConfig = {
+      game_title: "🎮 Sortir Cepat: Halal / Haram / Syubhat",
+      game_subtitle: "Ayo uji kecepatanmu dalam mengenali mana yang halal, haram, dan syubhat!\nTangkap makanan dan minuman ke keranjang yang benar. Siapa paling cepat dan tepat, dia pemenangnya! 🍎🍞🥛",
+      footer_text: "Pakelokgurusdnmegaluh",
+      background_color: "#FFE5B4",
+      surface_color: "#FFFFFF",
+      text_color: "#333333",
+      primary_action_color: "#4CAF50",
+      secondary_action_color: "#2196F3",
+      font_family: "Comic Sans MS",
+      font_size: 16
+    };
+
+    const foodItems = [
+      { emoji: '🍎', name: 'Apel', category: 'halal' },
+      { emoji: '🍗', name: 'Daging ayam', category: 'halal' },
+      { emoji: '🥛', name: 'Susu', category: 'halal' },
+      { emoji: '🐟', name: 'Ikan', category: 'halal' },
+      { emoji: '🍇', name: 'Anggur', category: 'halal' },
+      { emoji: '🥕', name: 'Wortel', category: 'halal' },
+      { emoji: '🍺', name: 'Minuman beralkohol', category: 'haram' },
+      { emoji: '🍖', name: 'Daging babi', category: 'haram' },
+      { emoji: '🐷', name: 'Babi', category: 'haram' },
+      { emoji: '💀', name: 'Bangkai', category: 'haram' },
+      { emoji: '🩸', name: 'Darah', category: 'haram' },
+      { emoji: '🌭', name: 'Sosis tanpa label', category: 'syubhat' },
+      { emoji: '🍔', name: 'Burger tanpa label', category: 'syubhat' },
+      { emoji: '🍕', name: 'Pizza tanpa label', category: 'syubhat' },
+      { emoji: '🧃', name: 'Minuman tanpa label', category: 'syubhat' }
+    ];
+
+    let gameState = {
+      score: 0,
+      timer: 60,
+      currentItem: null,
+      gameInterval: null,
+      timerInterval: null,
+      itemInterval: null,
+      isGameActive: false
+    };
+
+    let competitionState = {
+      player1Score: 0,
+      player2Score: 0,
+      ropePosition: 50,
+      currentP1Item: null,
+      currentP2Item: null
+    };
+
+    function goToPage(pageNum) {
+      document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+      document.getElementById('page' + pageNum).classList.add('active');
+      
+      if (pageNum === 3) {
+        startGame();
+      } else if (pageNum === 4) {
+        restartCompetition();
+      }
+    }
+
+    function startGame() {
+      gameState.score = 0;
+      gameState.timer = 60;
+      gameState.isGameActive = true;
+      
+      document.getElementById('score').textContent = gameState.score;
+      document.getElementById('timer').textContent = gameState.timer;
+      
+      clearInterval(gameState.timerInterval);
+      clearInterval(gameState.itemInterval);
+      
+      gameState.timerInterval = setInterval(() => {
+        gameState.timer--;
+        document.getElementById('timer').textContent = gameState.timer;
+        
+        if (gameState.timer <= 0) {
+          endGame();
+        }
+      }, 1000);
+      
+      spawnItem();
+      gameState.itemInterval = setInterval(spawnItem, 3000);
+    }
+
+    function spawnItem() {
+      if (!gameState.isGameActive) return;
+      
+      const arena = document.getElementById('gameArena');
+      const existingItems = arena.querySelectorAll('.falling-item');
+      existingItems.forEach(item => item.remove());
+      
+      const randomItem = foodItems[Math.floor(Math.random() * foodItems.length)];
+      gameState.currentItem = randomItem;
+      
+      const itemElement = document.createElement('div');
+      itemElement.className = 'falling-item';
+      itemElement.textContent = randomItem.emoji;
+      itemElement.style.left = Math.random() * (arena.offsetWidth - 80) + 'px';
+      itemElement.style.top = '0px';
+      
+      arena.appendChild(itemElement);
+      
+      let position = 0;
+      const fallInterval = setInterval(() => {
+        if (!gameState.isGameActive) {
+          clearInterval(fallInterval);
+          return;
+        }
+        
+        position += 2;
+        itemElement.style.top = position + 'px';
+        
+        if (position > arena.offsetHeight - 100) {
+          clearInterval(fallInterval);
+          itemElement.remove();
+        }
+      }, 20);
+    }
+
+    function checkAnswer(selectedCategory) {
+      if (!gameState.currentItem || !gameState.isGameActive) return;
+      
+      const isCorrect = gameState.currentItem.category === selectedCategory;
+      
+      if (isCorrect) {
+        gameState.score += 10;
+        showFeedback('✨ Benar! +10', '#4CAF50');
+        document.getElementById('score').textContent = gameState.score;
+      } else {
+        showFeedback('😅 Coba lagi!', '#F44336');
+      }
+      
+      const arena = document.getElementById('gameArena');
+      arena.querySelectorAll('.falling-item').forEach(item => item.remove());
+      
+      setTimeout(spawnItem, 500);
+    }
+
+    function showFeedback(message, color) {
+      const feedback = document.getElementById('feedbackMessage');
+      feedback.textContent = message;
+      feedback.style.color = color;
+      feedback.style.display = 'block';
+      
+      setTimeout(() => {
+        feedback.style.display = 'none';
+      }, 1000);
+    }
+
+    function endGame() {
+      gameState.isGameActive = false;
+      clearInterval(gameState.timerInterval);
+      clearInterval(gameState.itemInterval);
+      
+      document.getElementById('finalScore').textContent = gameState.score;
+      
+      const messageEl = document.getElementById('resultMessage');
+      const medalEl = document.getElementById('medalIcon');
+      
+      if (gameState.score > 80) {
+        messageEl.textContent = '🎉 Hebat! Kamu cepat dan teliti dalam mengenali halal, haram, dan syubhat!';
+        medalEl.textContent = '🏆';
+      } else if (gameState.score >= 50) {
+        messageEl.textContent = '👍 Bagus! Tingkatkan lagi ketepatanmu!';
+        medalEl.textContent = '🥈';
+      } else {
+        messageEl.textContent = '💪 Jangan menyerah! Belajar lagi dan coba lagi!';
+        medalEl.textContent = '🎖️';
+      }
+      
+      goToPage(5);
+    }
+
+    function restartGame() {
+      const arena = document.getElementById('gameArena');
+      arena.querySelectorAll('.falling-item').forEach(item => item.remove());
+      startGame();
+    }
+
+    function restartCompetition() {
+      competitionState.player1Score = 0;
+      competitionState.player2Score = 0;
+      competitionState.ropePosition = 50;
+      
+      document.getElementById('p1Score').textContent = 0;
+      document.getElementById('p2Score').textContent = 0;
+      document.getElementById('ropeFlag').style.left = '50%';
+      
+      generateCompetitionQuestion(1);
+      generateCompetitionQuestion(2);
+    }
+
+    function generateCompetitionQuestion(player) {
+      const randomItem = foodItems[Math.floor(Math.random() * foodItems.length)];
+      
+      if (player === 1) {
+        competitionState.currentP1Item = randomItem;
+        document.getElementById('p1QuestionText').textContent = randomItem.emoji;
+        
+        const questionBox = document.getElementById('player1Question');
+        questionBox.querySelector('div:nth-child(2)').textContent = randomItem.name + ' itu termasuk apa?';
+        
+        questionBox.querySelectorAll('.answer-btn').forEach(btn => {
+          btn.classList.remove('correct', 'incorrect');
+        });
+      } else {
+        competitionState.currentP2Item = randomItem;
+        document.getElementById('p2QuestionText').textContent = randomItem.emoji;
+        
+        const questionBox = document.getElementById('player2Question');
+        questionBox.querySelector('div:nth-child(2)').textContent = randomItem.name + ' itu termasuk apa?';
+        
+        questionBox.querySelectorAll('.answer-btn').forEach(btn => {
+          btn.classList.remove('correct', 'incorrect');
+        });
+      }
+    }
+
+    function answerCompetition(player, answer) {
+      const currentItem = player === 1 ? competitionState.currentP1Item : competitionState.currentP2Item;
+      const isCorrect = currentItem.category === answer;
+      
+      const questionBox = player === 1 ? document.getElementById('player1Question') : document.getElementById('player2Question');
+      const buttons = questionBox.querySelectorAll('.answer-btn');
+      
+      buttons.forEach(btn => {
+        btn.disabled = true;
+        if (btn.textContent.toLowerCase().includes(answer)) {
+          btn.classList.add(isCorrect ? 'correct' : 'incorrect');
+        }
+      });
+      
+      if (isCorrect) {
+        if (player === 1) {
+          competitionState.player1Score++;
+          competitionState.ropePosition -= 5;
+          document.getElementById('p1Score').textContent = competitionState.player1Score;
+        } else {
+          competitionState.player2Score++;
+          competitionState.ropePosition += 5;
+          document.getElementById('p2Score').textContent = competitionState.player2Score;
+        }
+        
+        document.getElementById('ropeFlag').style.left = competitionState.ropePosition + '%';
+        
+        if (competitionState.ropePosition <= 10) {
+          setTimeout(() => {
+            showFeedback('🎉 Player 1 Menang!', '#2196F3');
+            setTimeout(() => goToPage(1), 2000);
+          }, 500);
+          return;
+        } else if (competitionState.ropePosition >= 90) {
+          setTimeout(() => {
+            showFeedback('🏆 Player 2 Hebat Sekali!', '#4CAF50');
+            setTimeout(() => goToPage(1), 2000);
+          }, 500);
+          return;
+        }
+      }
+      
+      setTimeout(() => {
+        buttons.forEach(btn => {
+          btn.disabled = false;
+          btn.classList.remove('correct', 'incorrect');
+        });
+        generateCompetitionQuestion(player);
+      }, 1500);
+    }
+
+    async function onConfigChange(config) {
+      const titleElement = document.getElementById('mainTitle');
+      const subtitleElement = document.getElementById('mainSubtitle');
+      const footerElement = document.getElementById('footerCredit');
+      
+      if (titleElement) {
+        titleElement.textContent = config.game_title || defaultConfig.game_title;
+      }
+      
+      if (subtitleElement) {
+        subtitleElement.textContent = config.game_subtitle || defaultConfig.game_subtitle;
+      }
+      
+      if (footerElement) {
+        footerElement.textContent = config.footer_text || defaultConfig.footer_text;
+      }
+
+      const customFont = config.font_family || defaultConfig.font_family;
+      const baseFontStack = 'Comic Sans MS, Nunito, sans-serif';
+      document.body.style.fontFamily = `${customFont}, ${baseFontStack}`;
+
+      const baseSize = config.font_size || defaultConfig.font_size;
+      document.querySelector('.main-title').style.fontSize = `${baseSize * 3}px`;
+      document.querySelector('.main-subtitle').style.fontSize = `${baseSize * 1.25}px`;
+      document.querySelectorAll('.btn').forEach(btn => {
+        btn.style.fontSize = `${baseSize * 1.25}px`;
+      });
+      document.querySelectorAll('.page-title').forEach(title => {
+        title.style.fontSize = `${baseSize * 2.25}px`;
+      });
+
+      const backgroundColor = config.background_color || defaultConfig.background_color;
+      document.getElementById('page1').style.background = `linear-gradient(135deg, ${backgroundColor} 0%, #FFD700 100%)`;
+
+      const primaryActionColor = config.primary_action_color || defaultConfig.primary_action_color;
+      document.querySelectorAll('.btn-primary').forEach(btn => {
+        btn.style.background = `linear-gradient(135deg, ${primaryActionColor} 0%, ${primaryActionColor}dd 100%)`;
+      });
+
+      const secondaryActionColor = config.secondary_action_color || defaultConfig.secondary_action_color;
+      document.querySelectorAll('.btn-secondary').forEach(btn => {
+        btn.style.background = `linear-gradient(135deg, ${secondaryActionColor} 0%, ${secondaryActionColor}dd 100%)`;
+      });
+    }
+
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig: defaultConfig,
+        onConfigChange: onConfigChange,
+        mapToCapabilities: (config) => ({
+          recolorables: [
+            {
+              get: () => config.background_color || defaultConfig.background_color,
+              set: (value) => {
+                config.background_color = value;
+                window.elementSdk.setConfig({ background_color: value });
+              }
+            },
+            {
+              get: () => config.surface_color || defaultConfig.surface_color,
+              set: (value) => {
+                config.surface_color = value;
+                window.elementSdk.setConfig({ surface_color: value });
+              }
+            },
+            {
+              get: () => config.text_color || defaultConfig.text_color,
+              set: (value) => {
+                config.text_color = value;
+                window.elementSdk.setConfig({ text_color: value });
+              }
+            },
+            {
+              get: () => config.primary_action_color || defaultConfig.primary_action_color,
+              set: (value) => {
+                config.primary_action_color = value;
+                window.elementSdk.setConfig({ primary_action_color: value });
+              }
+            },
+            {
+              get: () => config.secondary_action_color || defaultConfig.secondary_action_color,
+              set: (value) => {
+                config.secondary_action_color = value;
+                window.elementSdk.setConfig({ secondary_action_color: value });
+              }
+            }
+          ],
+          borderables: [],
+          fontEditable: {
+            get: () => config.font_family || defaultConfig.font_family,
+            set: (value) => {
+              config.font_family = value;
+              window.elementSdk.setConfig({ font_family: value });
+            }
+          },
+          fontSizeable: {
+            get: () => config.font_size || defaultConfig.font_size,
+            set: (value) => {
+              config.font_size = value;
+              window.elementSdk.setConfig({ font_size: value });
+            }
+          }
+        }),
+        mapToEditPanelValues: (config) => new Map([
+          ["game_title", config.game_title || defaultConfig.game_title],
+          ["game_subtitle", config.game_subtitle || defaultConfig.game_subtitle],
+          ["footer_text", config.footer_text || defaultConfig.footer_text]
+        ])
+      });
+    }
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'99c39b63215161aa',t:'MTc2Mjc1NzMzNS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
